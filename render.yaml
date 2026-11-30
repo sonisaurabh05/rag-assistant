@@ -1,17 +1,17 @@
 databases:
-  - name: pkb-db
+  - name: rag-assistant-db
     plan: free            # free Postgres expires after 30 days; use basic-256mb for permanent
 services:
   - type: web
-    name: pkb-backend
+    name: rag-assistant-backend
     runtime: docker
     plan: starter         # embeddings model needs >512MB RAM; free plan may run out of memory
     healthCheckPath: /health
     envVars:
       - key: DATABASE_URL
-        fromDatabase: { name: pkb-db, property: connectionString }
+        fromDatabase: { name: rag-assistant-db, property: connectionString }
       - key: LOCAL_VECTOR_DB
-        fromDatabase: { name: pkb-db, property: connectionString }
+        fromDatabase: { name: rag-assistant-db, property: connectionString }
       - key: VECTOR_BACKEND
         value: local
       - key: USE_RERANKING
