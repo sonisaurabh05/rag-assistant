@@ -1,0 +1,8 @@
+.env
+venv/
+__pycache__/
+data/vectors.sqlite*
+node_modules/
+.next/
+*.log
+.DS_Store

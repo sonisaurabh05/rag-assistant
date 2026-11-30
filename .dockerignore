@@ -1,0 +1,5 @@
+venv
+frontend
+.env
+**/__pycache__
+data
